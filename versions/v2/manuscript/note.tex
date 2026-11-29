@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The (8,4) case of Hagele's refined BMV lower bound},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Matrix trace inequalities; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\tr}{\operatorname{Tr}}
+\title{The $(8,4)$ case of H\"agele's refined BMV lower bound}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove H\"agele's comparisons $(E_{8,4})$ and $(L_{8,4})$
+(arXiv:2611.00129v1, Section~1, p.~2) in every finite dimension by bounding
+the word mean below by a Hermitian fourth moment using three rational Gram
+matrices. For positive semidefinite $A,B$, the mean trace of the $495$ words
+with eight $A$'s and four $B$'s is at least $\tr((A^2B)^4)$, with equality
+exactly when $A$ and $B$ commute. The same argument gives a quantitative gap;
+a trace comparison gives the swapped bounds $(E_{4,8})$ and $(L_{4,8})$.
+\end{abstract}
+
+\section{Statement and scope}
+Write $W_{8,4}$ for the $\binom{12}{4}=495$ ordered words in $a,b$ with
+eight $a$'s and four $b$'s, and $w(A,B)$ for evaluation. For Hermitian
+$A,B$, reversal conjugates the trace, so the mean
+$\mathcal A_{8,4}(A,B)=495^{-1}\sum_{w\in W_{8,4}}\tr w(A,B)$ is real.
+In H\"agele's notation the sum is $\tr S_{12,4}(A,B)$.
+Problem~40 of Open Quantum Problems \cite{oqp} poses the exponential
+comparison. H\"agele \cite[Section~1, Theorem~2]{hagele} proves the product
+comparison for one or two $B$'s in every dimension, for dimension at most
+two, and for $(3,3)$ and $(4,3)$ in dimension three. Burgdorf's four-letter
+theorem \cite[Theorem~1.5]{burgdorf} gives nonnegativity of the word sum,
+not the comparison with the balanced product.
+
+\begin{theorem}\label{thm:main}
+For every pair of finite complex positive semidefinite matrices $A,B$ of
+the same size,
+\begin{equation}\label{eq:product}
+\mathcal A_{8,4}(A,B)\ \ge\ \tr((A^2B)^4).
+\end{equation}
+For finite complex Hermitian matrices $H,K$ of the same size,
+\begin{equation}\label{eq:exp}
+\mathcal A_{8,4}(e^H,e^K)\ \ge\ \tr(e^{8H+4K}).
+\end{equation}
+Each inequality is an equality exactly when its two inputs commute.
+\end{theorem}
+
+\section{The rational trace identity}
+Put $X=A^{1/2}$, $C=XBX$ and $M=(AC+CA)/2$. Define the ordered word
+vectors $z_s$ by the following table, listing the nonnegative exponent
+tuples in increasing lexicographic order.
+\begin{center}
+\begin{tabular}{cclcc}
+\toprule
+$s$ & Size & Entries of $z_s$ & Exponent constraint & Weight $L_s$\\
+\midrule
+0 & 15 & $a^i b a^j b a^k$ & $i+j+k=4$ & $I$\\
+1 & 10 & $a^i b a^j b a^k$ & $i+j+k=3$ & $A$\\
+2 & 5  & $a^i b a^j$       & $i+j=4$   & $B$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the symmetric integer matrices $G_s$ in \texttt{certificate.json},
+and set $Z_{s,i}=z_{s,i}(A,B)$. The certified identity is
+\begin{equation}\label{eq:gram}
+2640000\bigl(\mathcal A_{8,4}(A,B)-\tr(M^4)\bigr)
+=\sum_{s=0}^{2}\sum_{i,j}(G_s)_{ij}
+       \operatorname{Re}\tr(Z_{s,i}^{*}L_s Z_{s,j}L_s).
+\end{equation}
+For $\epsilon\in\{0,1\}^4$ set $g_i=2+\epsilon_{i+1}-\epsilon_i$ with
+$\epsilon_5=\epsilon_1$, and $v_\epsilon=b a^{g_1} b a^{g_2} b a^{g_3} b a^{g_4}$.
+Each factor of $M$ is the average of the two choices
+$X^{1+2\epsilon_i}B X^{3-2\epsilon_i}$. Multiplication and cyclicity
+combine the adjacent $X$ powers to give
+$\tr(M^4)=2^{-4}\sum_\epsilon\tr v_\epsilon(A,B)$.
+Write $[w]$ for the least rotation of $w$ or of its reversal, so that
+$\operatorname{Re}\tr w(A,B)$ depends only on $[w]$. Write $\ell_s$ for
+the empty word, $a$ or $b$ for $s=0,1,2$ respectively, and $\widetilde z$
+for word reversal. For each representative $u$ the coefficient check is
+\begin{align*}
+&16000\,\#\{w\in W_{8,4}:[w]=u\}
+-495000\,\#\{\epsilon:[v_\epsilon]=u\}\\
+&\hspace{2em}=3\sum_{s,i,j}(G_s)_{ij}
+   \mathbf 1_{\{[\widetilde z_{s,i}\ell_s z_{s,j}\ell_s]=u\}}.
+\end{align*}
+The factors on the left are $3\cdot2640000/495$ and $3\cdot2640000/16$.
+Evaluating the representatives and dividing by three gives \eqref{eq:gram}.
+The accompanying \texttt{verify.py} checks the integer equalities for
+all $29$ representatives and positive semidefiniteness of the three
+matrices by rational Schur complement elimination.
+
+For each $s$ the entries on the right of \eqref{eq:gram}, without the
+factor $(G_s)_{ij}$, are real Frobenius inner products of
+$L_s^{1/2}Z_{s,i}L_s^{1/2}$ and $L_s^{1/2}Z_{s,j}L_s^{1/2}$. The
+contraction of this Gram matrix with $G_s\succeq0$ is nonnegative, since
+the trace of a product of two positive semidefinite matrices is
+nonnegative. Thus $\mathcal A_{8,4}(A,B)\ge\tr(M^4)$.
+
+\section{From the fourth moment to the lower bounds}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The matrices $AC$ and $A^{1/2}CA^{1/2}$ have the same characteristic
+polynomial by $\det(I-tUV)=\det(I-tVU)$ with $U=A^{1/2}$ and
+$V=A^{1/2}C$. Thus the eigenvalues $\lambda_i$ of $AC$ are real and
+nonnegative even if $A$ is singular. In a unitary Schur basis of $AC$,
+the diagonal of its Hermitian part $M$ is $\lambda_i$. If $\mu_j$ are
+the eigenvalues of $M$, each diagonal entry is
+$\lambda_i=\sum_j|Q_{ij}|^2\mu_j$ for a unitary matrix $Q$.
+Convexity of $t^4$ on $\mathbb R$ gives
+$\tr((AC)^4)=\sum_i\lambda_i^4\le\sum_j\mu_j^4=\tr(M^4)$ by Jensen's
+inequality and the column sums of $|Q_{ij}|^2$. Cyclicity applied to
+$AC=X^3BX$ in its fourth power gives
+$\tr((AC)^4)=\tr((X^4B)^4)=\tr((A^2B)^4)$. This proves \eqref{eq:product}.
+
+For $A=e^H$ and $B=e^K$, H\"agele's Lemma~2 \cite{hagele} with $n=8,m=4$
+bounds $\tr((e^{2H}e^K)^4)$ below by $\tr(e^{8H+4K})$, proving
+\eqref{eq:exp}. The equality statements follow from Corollary~\ref{cor:gap}.
+\end{proof}
+
+\begin{corollary}\label{cor:gap}
+For $d\ge 1$ and positive semidefinite $d\times d$ matrices $A,B$, let
+$C=A^{1/2}BA^{1/2}$. The gap in \eqref{eq:product} satisfies
+\begin{equation}\label{eq:gap}
+\mathcal A_{8,4}(A,B)-\tr((A^2B)^4)
+\ \ge\ \frac{\|AC-CA\|_F^4}{16d},
+\end{equation}
+where $\|D\|_F^2=\tr(D^*D)$. Equality in \eqref{eq:product} holds if and
+only if $AB=BA$. Equality in \eqref{eq:exp} holds if and only if $HK=KH$.
+\end{corollary}
+\begin{proof}
+In the Schur basis used above, let $T$ represent $AC$ and write $M$
+in that basis. Set $r_i=\sum_{j\ne i}|M_{ij}|^2$. The $i$th diagonal of
+$M^2$ is $\lambda_i^2+r_i$. Hence $\tr(M^4)\ge\sum_i(\lambda_i^2+r_i)^2
+\ge\sum_i\lambda_i^4+d^{-1}(\sum_i r_i)^2$. Since $T$ is triangular,
+$\|T-T^*\|_F^2=4\sum_i r_i$. This proves \eqref{eq:gap}.
+
+If the product gap vanishes then $[A,C]=0$. On the support of $A$ write
+$A=\operatorname{diag}(D,0)$ with $D$ positive definite, and write
+$B=\bigl(\begin{smallmatrix}F&E\\E^*&J\end{smallmatrix}\bigr)$ there and on
+the kernel. The identity $[A,C]=0$ gives $[D,F]=0$, so take $D,F$
+diagonal with entries $d_i,f_i$. If the support is empty there is nothing
+to show. Otherwise every word trace is at least $\sum_i d_i^8 f_i^4$:
+cyclically group consecutive letters into positive powers of $A$ and $B$
+and compress each $B$ block to the support. For a single block $B^k$ of
+length $k\ge 2$, the other compressed factors are diagonal and nonnegative,
+and $(B^k)_{ii}\ge f_i^k$ by scalar Jensen in a spectral basis of $B$.
+The only case with two $B$ blocks of length at least two has lengths
+$2,2$; its off-diagonal contributions are nonnegative multiples of
+$|(B^2)_{ij}|^2$, and the diagonal terms give the same bound. With no
+such block the trace is exactly $\sum_i d_i^8 f_i^4$.
+If $E\ne0$, some $(B^2)_{ii}=f_i^2+\|E^*e_i\|^2>f_i^2$. Then
+$(B^4)_{ii}\ge ((B^2)_{ii})^2>f_i^4$, so the word $A^8B^4$ is strictly
+above the comparator and the mean cannot be equal. Thus $E=0$ and
+$[A,B]=0$. Conversely commuting matrices make every word identical.
+In the exponential case, equality forces the product gap for $e^H,e^K$
+to vanish. Commuting positive definite exponentials have commuting
+Hermitian logarithms, and commuting $H,K$ give equality directly.
+\end{proof}
+
+\begin{corollary}\label{cor:swapped}
+The comparisons $(E_{4,8})$ and $(L_{4,8})$ hold in every finite
+dimension. In particular, for positive semidefinite $A,B$,
+\begin{equation}\label{eq:swap}
+\mathcal A_{8,4}(A,B)\ge\tr((A^2B)^4)\ge\tr((B^{1/2}A)^8).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply the Araki--Lieb--Thirring inequality \cite{araki} to $A$ and
+$Y=B^{1/2}$: $\tr((Y^{1/2}AY^{1/2})^8)\le\tr((YA^2Y)^4)$. Cyclicity
+gives the second comparison in \eqref{eq:swap}, and swapping the letters
+gives $(E_{4,8})$. The exponential comparison $(L_{4,8})$ is
+\eqref{eq:exp} with the letters exchanged, as in H\"agele's Lemma~1.
+Both swapped bounds also have equality exactly for commuting inputs,
+by the first comparison in \eqref{eq:swap} and Corollary~\ref{cor:gap}.
+\end{proof}
+
+\paragraph{Scope of the source statements.}
+The lower side of Problem~40 is proved here at $(8,4)$ and $(4,8)$ only.
+The upper inequality is separate: Cha and Lee give counterexamples at
+$(5,5)$ \cite[Corollary~2]{chalee}. For the three-letter cases in dimension
+three raised by H\"agele in Section~7, Chen gives a separate proof for all
+$n$ \cite[Theorem~1.1 and Corollary~1.2]{chen}. The $(4,4)$ case and the
+three-letter cases in higher dimension are outside the scope here.
+The equality characterization and \eqref{eq:gap} are strengthenings,
+not assertions attributed to the posing source.
+
+\paragraph{Proof coverage.}
+The pinned
+\href{https://github.com/the-omega-institute/trureturing/blob/fb75ec50adffce826b96a30df612914c1fccb369/D5/S3/Quantum/Analysis/RefinedBMV84.lean}{Lean file}
+proves the real-trace bounds in every finite dimension:
+\begin{itemize}
+\item \texttt{RefinedBMV.product\_bound84} proves \eqref{eq:product}.
+\item \texttt{RefinedBMV.exponential\_bound84} proves \eqref{eq:exp}.
+\end{itemize}
+The finite certificate covers the coefficient identity and the three Gram
+matrices. The Schur--Jensen comparison, quantitative gap, equality case and
+swapped product comparison are written arguments. The swapped exponential
+statement is the same formal inequality after exchanging the inputs.
+
+\begin{small}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{hagele} D. H\"agele, \emph{On the lower bound of the refined
+Bessis--Moussa--Villani conjecture: proof of the cases $S_{6,3}$ and
+$S_{7,3}$ for $3\times3$ matrices},
+\href{https://arxiv.org/abs/2611.00129v1}{arXiv:2611.00129v1} (2026).
+\bibitem{oqp} Open Quantum Problems, Problem~40,
+\href{https://oqp.iqoqi.oeaw.ac.at/refinement-of-the-bessis-moussa-villani-conjecture}{\emph{Refinement of the Bessis--Moussa--Villani Conjecture}}.
+\bibitem{burgdorf} S. Burgdorf, \emph{Sums of Hermitian squares as an
+approach to the BMV conjecture},
+\href{https://arxiv.org/abs/0802.1153v2}{arXiv:0802.1153v2}.
+\bibitem{araki} H. Araki, \emph{On an inequality of Lieb and Thirring},
+Lett. Math. Phys. 19 (1990), 167--170,
+\href{https://doi.org/10.1007/BF01045887}{doi:10.1007/BF01045887}.
+\bibitem{chalee} H. Cha and J. Lee, \emph{One-parameter counterexamples to
+the refined Bessis--Moussa--Villani conjecture},
+\href{https://arxiv.org/abs/2603.19927v6}{arXiv:2603.19927v6} (2026).
+\bibitem{chen} S. Chen, \emph{Analytical proof of the lower bound of the
+refined Bessis--Moussa--Villani conjecture for all $S_{n+3,3}$ in dimension
+three}, \href{https://doi.org/10.5281/zenodo.24562123}{doi:10.5281/zenodo.24562123}
+(26 November 2026).
+\end{thebibliography}
+\end{small}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
