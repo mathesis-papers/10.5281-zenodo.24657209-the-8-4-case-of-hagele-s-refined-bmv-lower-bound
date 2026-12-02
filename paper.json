@@ -28,9 +28,9 @@
         "name": "Wenlin Zhang"
       }
     ],
-    "concept_doi": null,
+    "concept_doi": "10.5281/zenodo.24657209",
     "current_version": 2,
-    "doi": null,
+    "doi": "10.5281/zenodo.24657210",
     "kind": "note",
     "lean_source": {
       "revision": "fb75ec50adffce826b96a30df612914c1fccb369",
@@ -47,7 +47,7 @@
     "publication": "public",
     "published_on": "2026-11-29T16:33:10.729458736Z",
     "record": "hagele-2026-refined-bmv-84-all-dimensions",
-    "repository_name": "hagele-2026-refined-bmv-84-all-dimensions",
+    "repository_name": "10.5281-zenodo.24657209-the-8-4-case-of-hagele-s-refined-bmv-lower-bound",
     "source": {
       "bytes": 9426,
       "sha256": "606b38f9c17a11666b856a7fb0d3b227aefb664587008632ac8c1a7187f0297b",

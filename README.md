@@ -5,13 +5,15 @@
 We prove Hägele’s comparisons (E₈,₄) and (L₈,₄) (arXiv:2611.00129v1, Section 1, p. 2) in every finite dimension by bounding the word mean below by a Hermitian fourth moment using three rational Gram matrices. For positive semidefinite A and B, the mean trace of the 495 words with eight A’s and four B’s is at least the trace of (A²B)⁴, with equality exactly when A and B commute. The same argument gives a quantitative gap; a trace comparison gives the swapped bounds (E₄,₈) and (L₄,₈).
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24657210](https://doi.org/10.5281/zenodo.24657210)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24657209](https://doi.org/10.5281/zenodo.24657209)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [hagele-2026-refined-bmv-84-all-dimensions](https://mathesis-omega-research.apps.chrono-ai.fun/papers/hagele-2026-refined-bmv-84-all-dimensions?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). The (8,4) case of Hägele’s refined BMV lower bound. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/hagele-2026-refined-bmv-84-all-dimensions?version=2
+Haobo Ma, Wenlin Zhang (2026). The (8,4) case of Hägele’s refined BMV lower bound. Mathesis, version 2. https://doi.org/10.5281/zenodo.24657210
 
 ## Statement progress
 
